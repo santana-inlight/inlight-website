@@ -1,0 +1,71 @@
+/* Inlight website: the privacy policy, terms and a small home page. */
+:root {
+  --bg: #fbf7ee;
+  --card: #ffffff;
+  --ink: #2a2620;
+  --muted: #6b6356;
+  --line: #ece4d3;
+  --gold: #f2b833;
+  --link: #8a6a0c;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #15131a;
+    --card: #1f1c25;
+    --ink: #f3efe6;
+    --muted: #b7afa2;
+    --line: #2f2b36;
+    --link: #f2c65a;
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Nunito', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 17px;
+  line-height: 1.65;
+}
+a { color: var(--link); text-underline-offset: 3px; }
+a:hover { text-decoration-thickness: 2px; }
+.wrap { max-width: 720px; margin: 0 auto; padding: 32px 22px 64px; }
+.brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink); }
+.brand img { width: 40px; height: 40px; border-radius: 10px; }
+.brand span { font-family: 'Playfair Display', Georgia, serif; font-weight: 600; letter-spacing: 0.18em; font-size: 18px; }
+header.top { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 40px; }
+nav a { margin-left: 18px; font-weight: 700; text-decoration: none; color: var(--muted); }
+nav a:first-child { margin-left: 0; }
+nav a[aria-current='page'] { color: var(--ink); }
+h1, h2 { font-family: 'Fraunces', Georgia, serif; font-weight: 600; line-height: 1.2; }
+h1 { font-size: 40px; margin: 0 0 8px; }
+h2 { font-size: 24px; margin: 40px 0 8px; }
+h3 { font-size: 18px; margin: 24px 0 4px; }
+.date { color: var(--muted); margin: 0 0 28px; }
+.summary {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-left: 5px solid var(--gold);
+  border-radius: 16px;
+  padding: 18px 22px;
+  margin: 0 0 12px;
+}
+.summary h2 { margin-top: 0; font-size: 20px; }
+.summary ul { margin: 0; padding-left: 20px; }
+ul { padding-left: 22px; }
+li { margin: 4px 0; }
+.muted { color: var(--muted); }
+footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--muted); font-size: 15px; }
+footer a { margin-right: 16px; }
+.hero { text-align: center; padding: 40px 0 8px; }
+.hero img { width: 120px; height: 120px; border-radius: 28px; box-shadow: 0 10px 40px rgba(242, 184, 51, 0.35); }
+.hero h1 { font-size: 46px; margin-top: 24px; }
+.hero p { font-size: 20px; color: var(--muted); margin: 8px auto 0; max-width: 520px; }
+.contact { display: grid; gap: 12px; margin-top: 36px; }
+.contact div { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px 20px; }
+@media (max-width: 480px) {
+  h1 { font-size: 32px; }
+  .hero h1 { font-size: 38px; }
+  nav a { margin-left: 14px; }
+}
