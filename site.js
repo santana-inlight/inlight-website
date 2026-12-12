@@ -95,15 +95,37 @@
     }
   }
 
-  // Waitlist: until a sign-up service is picked, this opens an email to hello@
+  // Waitlist: sends the email straight into the Inlight waitlist Google Form, and the visitor stays on the page
+  var FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLScjGibEAYNbTuv-fijjNFFwNI6zscRG9NWwTkBWZHgl1-BtSg/formResponse';
+  var EMAIL_FIELD = 'entry.744706284';
   var form = document.getElementById('waitlist-form');
   if (form) {
+    var note = document.createElement('p');
+    note.setAttribute('role', 'status');
+    note.setAttribute('aria-live', 'polite');
+    note.style.cssText = 'margin: 12px 0 0; font-size: 17px; font-weight: 700; min-height: 1px';
+    form.parentNode.insertBefore(note, form.nextSibling);
+    var button = form.querySelector('button[type=submit]');
     form.addEventListener('submit', function (e) {
       e.preventDefault();
-      var email = form.querySelector('input[type=email]').value.trim();
+      var input = form.querySelector('input[type=email]');
+      var email = input.value.trim();
       if (!email) return;
-      window.location.href = 'mailto:hello@inlightapp.live?subject=' + encodeURIComponent('Join the Inlight waitlist') +
-        '&body=' + encodeURIComponent('Please add me to the Inlight waitlist: ' + email);
+      button.disabled = true;
+      button.style.opacity = '.7';
+      note.textContent = 'Adding you to the list…';
+      var body = new URLSearchParams();
+      body.append(EMAIL_FIELD, email);
+      fetch(FORM_URL, { method: 'POST', mode: 'no-cors', body: body })
+        .then(function () {
+          form.style.display = 'none';
+          note.textContent = "You're on the list! We'll email you when Inlight opens.";
+        })
+        .catch(function () {
+          button.disabled = false;
+          button.style.opacity = '';
+          note.textContent = "That didn't go through. Please try again, or email hello@inlightapp.live.";
+        });
     });
   }
 })();
