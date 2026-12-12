@@ -59,23 +59,28 @@ a{color:inherit}a:hover{opacity:.85}
 </style>
 <style>html{scroll-behavior:smooth}@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}body{margin:0}</style>
 <style>
+@keyframes vdrift{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.phone-f .v-wash::before{animation:none}}
 /* Phone fixes (Dec 12) */
 @media (max-width: 700px){
   .v-list{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:20px 20px!important}
   .v-list li{flex-direction:column!important;align-items:flex-start!important;gap:8px!important}
   .v-list .bar{width:100%!important;height:12px!important}
   .v-list li > span:last-child > span{display:block}
-  /* A: word-free rainbow clip in its own band under the list */
-  .phone-a{background:linear-gradient(180deg,#f8dde0 0%,#f8dde0 55%,#f8ddc2 100%)!important;flex-direction:column!important;align-items:stretch!important;min-height:0!important}
-  .phone-a .v-content{order:1;padding-bottom:40px!important}
-  .phone-a .v-video{position:relative!important;inset:auto!important;order:2;width:100%!important;height:auto!important;aspect-ratio:1/1}
-  .phone-a .v-wash{display:none!important}
-  .phone-a .v-video{-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 18%,#000 82%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 18%,#000 82%,transparent 100%)}
-  /* B: word-free clip stays behind the text, with a stronger pink wash */
-  .phone-b .v-wash{background:linear-gradient(180deg,rgba(248,221,224,1) 0%,rgba(248,221,224,.82) 14%,rgba(248,221,224,.82) 86%,rgba(248,221,194,1) 100%)!important}
-  /* C: no video on phones, just the soft pink and a little colored light */
-  .phone-c .v-video{display:none!important}
-  .phone-c .v-wash{background:radial-gradient(120% 60% at 100% 100%,rgba(246,195,67,.28) 0%,rgba(242,161,181,.22) 35%,rgba(248,221,224,0) 70%),linear-gradient(180deg,#f8dde0 0%,#f8ddc2 100%)!important}
+  /* D: the full rainbow clip, words and all, playing in a phone frame above the heading */
+  .phone-d{background:linear-gradient(180deg,#f8dde0 0%,#f8dde0 60%,#f8ddc2 100%)!important;flex-direction:column!important;align-items:stretch!important;min-height:0!important}
+  .phone-d .v-wash{display:none!important}
+  .phone-d .v-video{position:relative!important;inset:auto!important;order:0;width:216px!important;height:auto!important;aspect-ratio:9/16;margin:72px auto 0;padding:0;border:8px solid #221e28;border-radius:36px;background:#221e28;box-shadow:0 30px 60px rgba(42,36,48,.2),0 6px 14px rgba(42,36,48,.1);object-position:50% 50%!important}
+  .phone-d .v-content{order:1;padding-top:56px!important}
+  /* E: a wide strip of just the prism and its rainbow, across the top like a sunrise */
+  .phone-e{background:linear-gradient(180deg,#f8dde0 0%,#f8dde0 60%,#f8ddc2 100%)!important;flex-direction:column!important;align-items:stretch!important;min-height:0!important}
+  .phone-e .v-wash{display:none!important}
+  .phone-e .v-video{position:relative!important;inset:auto!important;order:0;width:100%!important;height:auto!important;aspect-ratio:9/5;object-position:50% 50%!important;-webkit-mask-image:linear-gradient(180deg,#000 0,#000 70%,transparent 100%);mask-image:linear-gradient(180deg,#000 0,#000 70%,transparent 100%)}
+  .phone-e .v-content{order:1;padding-top:16px!important}
+  /* F: no video; the 12 colors drift slowly behind the words */
+  .phone-f .v-video{display:none!important}
+  .phone-f .v-wash{background:linear-gradient(180deg,#f8dde0 0%,#f8ddc2 100%)!important;overflow:hidden}
+  .phone-f .v-wash::before{content:"";position:absolute;left:-60%;top:-20%;width:220%;height:140%;background:conic-gradient(from 0deg at 50% 50%,#f6c343,#f2a1b5,#b3202a,#7ec4ea,#9cb89a,#f28c28,#2ec4b6,#1f3a7a,#c8643b,#e3a21a,#7a1f33,#6e3b6e,#f6c343);filter:blur(70px);opacity:.22;animation:vdrift 30s linear infinite}
 }
 </style>
 </head>
@@ -143,8 +148,8 @@ a{color:inherit}a:hover{opacity:.85}
 </div>
 </section>
 
-<section id="virtues" class="virtues phone-a" style="position: relative; overflow: hidden; min-height: 820px; display: flex; align-items: center; background: #f8dde0">
-<video class="v-video" poster="/media/twelve-colors-poster.jpg" autoplay muted loop playsinline aria-label="Light passing through a prism and splitting into the 12 Inlight month colors" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 58%"><source src="/media/twelve-colors-phone.mp4" media="(max-width: 700px)"><source src="/media/twelve-colors.mp4"></video>
+<section id="virtues" class="virtues phone-e" style="position: relative; overflow: hidden; min-height: 820px; display: flex; align-items: center; background: #f8dde0">
+<video class="v-video" poster="/media/twelve-colors-poster.jpg" autoplay muted loop playsinline aria-label="Light passing through a prism and splitting into the 12 Inlight month colors" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 58%"><source src="/media/twelve-colors-banner.mp4" media="(max-width: 700px)"><source src="/media/twelve-colors.mp4"></video>
 <div class="v-wash" aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(248,221,224,1) 0%, rgba(248,221,224,0) 16%, rgba(248,221,194,0) 84%, rgba(248,221,194,1) 100%), linear-gradient(90deg, rgba(248,221,224,.96) 0%, rgba(248,221,224,.88) 38%, rgba(248,221,224,.22) 62%, rgba(248,221,224,0) 76%)"></div>
 <div class="v-content" style="position: relative; width: 100%; max-width: 1200px; margin: 0 auto; padding: 96px 24px; box-sizing: border-box">
 <div style="max-width: 620px; display: flex; flex-direction: column; gap: 24px">
